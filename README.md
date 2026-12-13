@@ -86,8 +86,8 @@ are highlighted and every match gets a one-character label.
 | `<Enter>` | Jump to the first match |
 | `<Space>` | Match against the plugin's built-in `search_patterns` |
 
-Colors come from the Catppuccin palette in `init.lua`: green backgrounds for matches, yellow for
-the first match, mauve labels and overlay1 for unmatched text. By default only the current pane is searched. To enter a directory when you jump onto it, use the
+Colors come from the Catppuccin palette in `init.lua`: green backgrounds for matches, mauve labels and overlay1 for unmatched text. All visible panes are searched by default; set `only_current = true` in `init.lua` to limit it
+to the active pane. To enter a directory when you jump onto it, use the
 autocd variant in `keymap.toml`:
 
 ```toml
