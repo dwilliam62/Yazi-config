@@ -32,6 +32,10 @@ require("full-border"):setup({
 	set = "rounded",
 })
 
+require("fg"):setup({
+	default_action = "nvim",
+})
+
 require("zoxide"):setup({
 	update_db = true,
 })

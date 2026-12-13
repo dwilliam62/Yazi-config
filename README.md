@@ -68,8 +68,10 @@ These nine plugins are vendored in `plugins/`; the ones installed with `ya pkg` 
 | `searchjump` | DreamMaoMao/searchjump.yazi | flash.nvim-style labels for jumping to matches |
 | `toggle-pane` | yazi-rs/plugins | Hide or show the preview pane (bound to `T`) |
 
-`fg` is used in three modes: no arguments opens its own action menu (nvim / helix / jump), `fzf`
-searches file names, and `rg` searches file contents with live ripgrep reloads.
+`init.lua` sets `require("fg"):setup({ default_action = "nvim" })`, so a plain `plugin fg` opens the
+selected match directly in nvim at the matching line. With `default_action = "menu"` it shows an
+nvim / helix / jump picker instead, and `"jump"` reveals the file in yazi. `fzf` searches file
+names and `rg` searches file contents with live ripgrep reloads.
 
 ### Built-in
 
