@@ -30,17 +30,24 @@ a git-aware header line and a few keyboard shortcuts that make daily browsing fa
 ## Install
 
 ```bash
-git clone git@github.com:dwilliam62/Yazi-Config.git ~/src/Yazi-Config
-
-# either link it in place…
-ln -sfn ~/src/Yazi-Config ~/.config/yazi
-
-# …or copy it
-# rsync -a --delete ~/src/Yazi-Config/ ~/.config/yazi/
+git clone git@github.com:dwilliam62/Yazi-Config.git ~/src/Yazi-Config && cd ~/src/Yazi-Config
+./install.sh
 ```
 
-Plugins are vendored in `plugins/`, so no extra step is required. If you prefer `ya pkg` to manage
-them instead, run `ya pkg install` to restore the exact revisions pinned in `package.toml`.
+`install.sh` installs Yazi when it is missing, copies the config to `~/.config/yazi`, and refreshes
+the plugins with `ya pkg`. It handles Arch (pacman), Debian and Ubuntu (apt), Fedora (dnf, with the
+`lihaohong/yazi` COPR when the repositories have no package) and Gentoo (GURU's `app-misc/yazi`),
+falling back to the official release binary on anything else. An existing config is backed up to
+`~/.config/yazi.bak-<timestamp>` first.
+
+To link the checkout instead of copying it:
+
+```bash
+ln -sfn ~/src/Yazi-Config ~/.config/yazi
+```
+
+Plugins are vendored in `plugins/`, so no extra step is required. `install.sh` still runs
+`ya pkg install` and `ya pkg upgrade` to restore the pinned revisions and pull newer ones.
 
 ### Requirements
 
