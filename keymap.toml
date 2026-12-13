@@ -1,5 +1,5 @@
 
-[manager]
+[mgr]
 
 prepend_keymap = [
   { on = [
@@ -22,11 +22,11 @@ prepend_keymap = [
   { on = [
     "f",
     "G",
-  ], run = "plugin fg --args='rg'", desc = "find file by content (ripgrep match)" },
+  ], run = "plugin fg rg", desc = "find file by content (ripgrep match)" },
   { on = [
     "f",
     "n",
-  ], run = "plugin fg --args='fzf'", desc = "find file by filename" },
+  ], run = "plugin fg fzf", desc = "find file by filename" },
   { on = [
     "f",
     "f",
@@ -92,7 +92,7 @@ append_keymap = [
 
 prepend_keymap = [{ on = ["<Esc>"], run = "close", desc = "Cancel input" }]
 
-[completion]
+[cmp]
 prepend_keymap = [
   { on = "<C-k>", run = "arrow -1", desc = "Move cursor up" },
   { on = "<C-j>", run = "arrow 1", desc = "Move cursor down" },

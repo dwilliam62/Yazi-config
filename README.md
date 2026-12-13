@@ -24,7 +24,7 @@ a git-aware header line and a few keyboard shortcuts that make daily browsing fa
 | `theme.toml` | Selects the `catppuccin-macchiato` flavor |
 | `package.toml` | Pinned plugin revisions managed with `ya pkg` |
 | `flavors/catppuccin-macchiato.yazi/` | Flavor definition |
-| `plugins/` | Vendored copies of the six plugins this config uses, so it works without a first-run download |
+| `plugins/` | Vendored copies of the nine plugins this config uses, so it works without a first-run download |
 | `assets/yazi.png` | Screenshot used in this README |
 
 ## Install
@@ -46,7 +46,7 @@ them instead, run `ya pkg install` to restore the exact revisions pinned in `pac
 
 - Yazi 26.9.1 or newer (the config uses `full-border`'s `set` option, available since 26.8.15)
 - A Nerd Font for the icons and separators
-- Optional helpers used by the keybindings and openers: `fd`, `ripgrep`, `fzf`, `zoxide`,
+- Optional helpers used by the keybindings and openers: `fd`, `ripgrep`, `fzf`, `bat`, `zoxide`,
   `wl-clipboard`, `nvim`, `lazygit`, `kitty`, `codium`, `nemo`, `mpv`, `qimgv`, `zathura`,
   `libreoffice`, `satty`, `krita`
 
@@ -54,7 +54,7 @@ them instead, run `ya pkg install` to restore the exact revisions pinned in `pac
 
 ### Installed
 
-These six plugins are vendored in `plugins/` and pinned to exact revisions in `package.toml`.
+These nine plugins are vendored in `plugins/`; the ones installed with `ya pkg` are pinned to exact revisions in `package.toml`.
 
 | Plugin | Source | What it does |
 | --- | --- |
@@ -64,6 +64,12 @@ These six plugins are vendored in `plugins/` and pinned to exact revisions in `p
 | `compress` | KKV9/compress | Create archives from the selection (bound to `c a`) |
 | `yatline` | imsi32/yatline | Custom header line and status line |
 | `yatline-githead` | imsi32/yatline-githead | Git branch, commit, stash and change counts for `yatline` |
+| `fg` | DreamMaoMao/fg.yazi | Fuzzy search of file contents or names with `fzf`, `rg` and `bat` previews |
+| `searchjump` | DreamMaoMao/searchjump.yazi | flash.nvim-style labels for jumping to matches |
+| `toggle-pane` | yazi-rs/plugins | Hide or show the preview pane (bound to `T`) |
+
+`fg` is used in three modes: no arguments opens its own action menu (nvim / helix / jump), `fzf`
+searches file names, and `rg` searches file contents with live ripgrep reloads.
 
 ### Built-in
 
@@ -158,7 +164,6 @@ How the colors are used:
 | `y` | Yank the selection and copy `file://` URIs to the clipboard |
 | `A` | Create a directory |
 
-> `f g`, `f G`, `f n` and `s` call the `fg` and `searchjump` plugins, which are **not** vendored here — install them with `ya pkg add <owner/repo>` before using those keys.
 
 ### Manager — overridden
 
