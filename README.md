@@ -73,6 +73,26 @@ selected match directly in nvim at the matching line. With `default_action = "me
 nvim / helix / jump picker instead, and `"jump"` reveals the file in yazi. `fzf` searches file
 names and `rg` searches file contents with live ripgrep reloads.
 
+### searchjump
+
+`s` enters searchjump mode, which behaves like `flash.nvim` over the file list: matching characters
+are highlighted and every match gets a one-character label.
+
+| Key | Action |
+| --- | --- |
+| Any character | Extend the search string |
+| Label character | Jump to that match (capital labels need `Shift`) |
+| `<Backspace>` | Delete the last search character |
+| `<Enter>` | Jump to the first match |
+| `<Space>` | Match against the plugin's built-in `search_patterns` |
+
+By default only the current pane is searched. To enter a directory when you jump onto it, use the
+autocd variant in `keymap.toml`:
+
+```toml
+run = "plugin searchjump -- autocd"
+```
+
 ### Built-in
 
 | Plugin | Setup |
