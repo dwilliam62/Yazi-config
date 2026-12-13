@@ -107,6 +107,10 @@ local function splitAndGetNth(inputstr, sep, index)
 end
 
 local state = ya.sync(function() return tostring(cx.active.current.cwd) end)
+local function is_dir(url)
+	local cha = fs.cha(Url(url))
+	return cha ~= nil and cha.is_dir == true
+end
 
 local function fail(s, ...) ya.notify { title = "Fzf", content = string.format(s, ...), timeout = 5, level = "error" } end
 
@@ -206,6 +210,10 @@ function M:entry(job)
 	local line_number = splitAndGetNth(target,":",2)
 	line_number = line_number and line_number or 1
 	init_ui_data(cwd.."/"..file_url)
+	if file_url ~= "" and is_dir(cwd .. "/" .. file_url) then
+		ya.emit("cd", { cwd .. "/" .. file_url })
+		return
+	end
 	local default_action = get_default_action()
 
 	if (default_action == "menu" or default_action == nil) and args[1] ~= "fzf" then
@@ -237,7 +245,7 @@ function M:entry(job)
 	elseif (default_action == "helix" or get_option() == "helix" ) and args[1] ~= "fzf" then
 		os.execute("helix +"..line_number.." "..file_url)
 	elseif (default_action == "jump" or get_option() == "jump" or args[1] == "fzf") and file_url ~= ""  then
-		ya.mgr_emit(file_url:match("[/\\]$") and "cd" or "reveal", { file_url })
+		ya.emit(file_url:match("[/\\]$") and "cd" or "reveal", { file_url })
 	else
 		return
 	end
@@ -269,7 +277,7 @@ end
 
 
 function M.fail(s, ...)
-	ya.mgr_emit("plugin", {"mount", "refresh" })
+	ya.emit("plugin", {"mount", "refresh" })
 	ya.notify { title = "fg", content = string.format(s, ...), timeout = 10, level = "error" }
 end
 

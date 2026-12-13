@@ -86,7 +86,8 @@ are highlighted and every match gets a one-character label.
 | `<Enter>` | Jump to the first match |
 | `<Space>` | Match against the plugin's built-in `search_patterns` |
 
-By default only the current pane is searched. To enter a directory when you jump onto it, use the
+Colors come from the Catppuccin palette in `init.lua`: green backgrounds for matches, yellow for
+the first match, mauve labels and overlay1 for unmatched text. By default only the current pane is searched. To enter a directory when you jump onto it, use the
 autocd variant in `keymap.toml`:
 
 ```toml
@@ -226,7 +227,7 @@ matching line, `f G` runs the same search through live `rg` reloads, and `f n` l
 | Document | `xdg-open`, `zathura`, `libreoffice` |
 | Image | `xdg-open`, `qimgv`, `krita`, `satty` |
 | Video / audio | `xdg-open`, `mpv` |
-| Archive | openers inherited from the MIME rules (`zip`, `gzip`, `bzip2`, `tar`, `7z`, `rar`) |
+| Archive | No `archive` opener is defined, so the archive MIME rules fall through to `fallback` (`xdg-open`) |
 | Fallback | `xdg-open` |
 
 ## License

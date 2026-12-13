@@ -36,6 +36,18 @@ require("fg"):setup({
 	default_action = "nvim",
 })
 
+require("searchjump"):setup({
+	unmatch_fg = catppuccin_palette.overlay1,
+	match_str_fg = catppuccin_palette.base,
+	match_str_bg = catppuccin_palette.green,
+	first_match_str_fg = catppuccin_palette.base,
+	first_match_str_bg = catppuccin_palette.yellow,
+	label_fg = catppuccin_palette.base,
+	label_bg = catppuccin_palette.mauve,
+	enable_capital_label = true,
+	auto_exit_when_unmatch = false,
+})
+
 require("zoxide"):setup({
 	update_db = true,
 })
