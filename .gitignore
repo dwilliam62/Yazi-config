@@ -1,0 +1,4 @@
+# Local backups created while editing the config
+*.bak
+*.bak-*
+*.bak-*/
