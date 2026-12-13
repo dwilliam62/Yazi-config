@@ -18,7 +18,7 @@ a git-aware header line and a few keyboard shortcuts that make daily browsing fa
 
 | Path | Purpose |
 | --- | --- |
-| `init.lua` | Catppuccin palette, plugin setup for `full-border`, `zoxide`, `session`, `yatline` and `yatline-githead` |
+| `init.lua` | Catppuccin palette, plugin setup for `full-border`, `fg`, `zoxide`, `session`, `yatline` and `yatline-githead` |
 | `yazi.toml` | Manager layout/sorting and opener rules (folder, text, document, image, video, audio, fallback) |
 | `keymap.toml` | Custom manager, input and completion keybindings |
 | `theme.toml` | Selects the `catppuccin-macchiato` flavor |
@@ -166,6 +166,10 @@ How the colors are used:
 | `y` | Yank the selection and copy `file://` URIs to the clipboard |
 | `A` | Create a directory |
 
+The search bindings all start with `f`, which is a chord leader: pressing it on its own only shows
+the available continuations. `f g` fuzzy-matches file contents and opens the pick in nvim at the
+matching line, `f G` runs the same search through live `rg` reloads, and `f n` lists filenames with
+`fzf` and reveals the pick in yazi. `f f` and `f F` filter the listing instead of searching it.
 
 ### Manager — overridden
 
