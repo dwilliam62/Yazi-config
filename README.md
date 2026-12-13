@@ -56,6 +56,9 @@ them instead, run `ya pkg install` to restore the exact revisions pinned in `pac
 
 These nine plugins are vendored in `plugins/`; the ones installed with `ya pkg` are pinned to exact revisions in `package.toml`.
 
+Two vendored plugins carry small fixes for Yazi 26: both called the removed `ya.mgr_emit`
+(now `ya.emit`), and `fg` enters directory picks instead of opening them in nvim.
+
 | Plugin | Source | What it does |
 | --- | --- |
 | `full-border` | yazi-rs/plugins | Full rounded border around the whole UI |
@@ -72,6 +75,7 @@ These nine plugins are vendored in `plugins/`; the ones installed with `ya pkg` 
 selected match directly in nvim at the matching line. With `default_action = "menu"` it shows an
 nvim / helix / jump picker instead, and `"jump"` reveals the file in yazi. `fzf` searches file
 names and `rg` searches file contents with live ripgrep reloads.
+Directory picks are entered instead of opened.
 
 ### searchjump
 
@@ -86,8 +90,9 @@ are highlighted and every match gets a one-character label.
 | `<Enter>` | Jump to the first match |
 | `<Space>` | Match against the plugin's built-in `search_patterns` |
 
-Colors come from the Catppuccin palette in `init.lua`: green backgrounds for matches, mauve labels and overlay1 for unmatched text. All visible panes are searched by default; set `only_current = true` in `init.lua` to limit it
-to the active pane. To enter a directory when you jump onto it, use the
+Colors come from the Catppuccin palette in `init.lua`: green backgrounds for matches, mauve labels
+and overlay1 for unmatched text. All visible panes are searched by default; set `only_current = true`
+in `init.lua` to limit it to the active pane. To enter a directory when you jump onto it, use the
 autocd variant in `keymap.toml`:
 
 ```toml
